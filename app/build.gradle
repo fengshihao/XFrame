@@ -43,5 +43,5 @@ dependencies {
     implementation 'androidx.annotation:annotation:1.2.0'
     implementation project(path: ':xframe')
     implementation project(path: ':album')
-    compileOnly project(path: ':xframe_lint_aar')
+    lintChecks project(path: ':xframe_lint_aar')
 }

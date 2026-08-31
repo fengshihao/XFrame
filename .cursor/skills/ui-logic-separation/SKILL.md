@@ -1,6 +1,6 @@
 ---
 name: ui-logic-separation
-description: Develop Android/client features with strict UI and Logic layer separation (XFrame philosophy). Use when implementing features, refactoring modules, reviewing architecture, or checking whether code belongs in ui/, logic/, or api/.
+description: Develop Android/client features with strict UI and Logic layer separation (XFrame philosophy). Use when implementing features, refactoring modules, reviewing architecture, installing xframelint checks in other Android projects, or checking whether code belongs in ui/, logic/, or api/.
 ---
 
 # UI 与 Logic 分离开发
@@ -24,7 +24,7 @@ description: Develop Android/client features with strict UI and Logic layer sepa
 - 判断一段代码应放在哪一层
 - 重构混杂了业务逻辑的 Activity/Fragment
 - Code review 时检查分层是否合规
-- 编写或扩展 `xframelint` 规则
+- 为其他 Android 项目安装 `xframelint` 检查器
 
 ## 模块目录结构
 
@@ -145,6 +145,36 @@ UI 通过窄接口获取 Project 实例，避免直接 `new AlbumProject()` 散�
 | --- | --- | --- |
 | `DoNotUseViewInLogic` | Logic 不得引用 UI | 包名含 `.logic` 的文件不得 import 含 `.ui`/`.view`/`.fragment`/`.activity`/`.widget` 的类，以及 `android.view.*` |
 
+### 在其他 Android 项目中安装 Lint
+
+外部项目应使用 **`lintChecks`** 接入（不要用 `compileOnly` / `implementation`）。完整步骤见 [install-lint.md](references/install-lint.md)。
+
+**最快方式（JitPack）：**
+
+```gradle
+// 项目 repositories 中添加
+maven { url 'https://jitpack.io' }
+
+// app 及每个 library 模块的 dependencies 中添加
+lintChecks 'com.github.fengshihao.XFrame:xframe_lint_aar:1.0.0'
+```
+
+**或使用本仓库一键脚本：**
+
+```gradle
+apply from: rootProject.file('gradle/xframe-lint-install.gradle')
+```
+
+**本地 composite build：**
+
+```gradle
+lintChecks project(':xframe_lint_aar')
+```
+
+安装后运行 `./gradlew lint` 验证；Logic 中错误 import UI 类会报 `DoNotUseViewInLogic`。
+
+> **AI 提示**：为用户的 Android 项目接入分层检查时，优先添加 JitPack `lintChecks` 依赖；若用户 fork 了 XFrame 或需自定义包名规则，改用 submodule + `lintChecks project(...)` 或本地 JAR。
+
 运行测试验证 lint：
 
 ```bash
@@ -194,3 +224,4 @@ UI 通过窄接口获取 Project 实例，避免直接 `new AlbumProject()` 散�
 2. 依赖方向正确，无反向 import
 3. UI 通过 interface 与 Logic 通信，Listener 生命周期已处理
 4. `./gradlew :xframelint:test` 通过（若改动涉及分层边界）
+5. 外部项目已按 [install-lint.md](references/install-lint.md) 接入 `lintChecks` 并能跑通 `./gradlew lint`

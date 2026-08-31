@@ -1,4 +1,8 @@
 apply plugin: 'com.android.library'
+apply plugin: 'maven-publish'
+
+group = 'com.fengshihao.xframe'
+version = rootProject.ext.xframeLintVersion
 
 android {
     compileSdkVersion 31
@@ -12,8 +16,26 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
+    }
 }
 
 dependencies {
     lintPublish project(':xframelint')
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.fengshihao.xframe'
+                artifactId = 'ui-logic-lint'
+                version = rootProject.ext.xframeLintVersion
+            }
+        }
+    }
 }
