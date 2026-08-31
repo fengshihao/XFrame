@@ -48,5 +48,5 @@ dependencies {
     api 'com.google.guava:guava:24.1-jre'
     api 'io.reactivex.rxjava2:rxjava:2.2.3'
     api 'com.github.tbruyelle:rxpermissions:0.10.2'
-    implementation project(':xframe_lint_aar')
+    lintChecks project(':xframe_lint_aar')
 }

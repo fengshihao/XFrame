@@ -1,0 +1,19 @@
+/**
+ * XFrame UI/Logic separation lint checks.
+ *
+ * Usage in an Android application or library module:
+ *
+ *   apply from: rootProject.file('gradle/xframe-lint-install.gradle')
+ *
+ * Or copy the dependency block into your module's build.gradle.
+ *
+ * Requires Android Gradle Plugin 3.4+ (lintChecks).
+ */
+
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    lintChecks 'com.github.fengshihao.XFrame:xframe_lint_aar:1.0.0'
+}
